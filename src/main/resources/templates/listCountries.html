@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Danh sách Quốc gia - Thành phố</title>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+          integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+</head>
+<body>
+<div class="container">
+    <h1>DANH SÁCH QUỐC GIA - THÀNH PHỐ</h1>
+    <a th:href="@{/cities/add}">Thêm mới thành phố</a>
+    <br>
+    <div th:each="c:${listCountry}">
+        <div th:if="${c.cities.size()>0}">
+            <h3 class="text-green" th:text="${c.countryName}"></h3>
+
+            <table class="table table-bordered table-striped">
+                <tr>
+                    <th>Số thứ tự</th>
+                    <th>Mã thành phố</th>
+                    <th>Tên thành phố</th>
+                    <th>Diện tích (km^2)</th>
+                    <th>Dân số (người)</th>
+                </tr>
+                <tr th:each="s,index:${c.cities}">
+                    <td th:text="${index.count}"></td>
+                    <td th:text="${s.cityId}"></td>
+                    <td th:text="${s.cityName}"></td>
+                    <td th:text="${#numbers.formatDecimal(s.area,0,'COMMA',0,'POINT')}"></td>
+                    <td th:text="${#numbers.formatDecimal(s.population,0,'COMMA',0,'POINT')}"></td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</div>
+<!-- Optional JavaScript -->
+<!-- jQuery first, then Popper.js, then Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+        integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+        crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
+        integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1"
+        crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
+        integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
+        crossorigin="anonymous"></script>
+</body>
+</html>
